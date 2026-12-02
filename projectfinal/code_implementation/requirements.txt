@@ -1,1 +1,5 @@
 Environment Description
+
+Requires Jupyter Notebook 
+
+*Revisions will be made as the code progresses*
