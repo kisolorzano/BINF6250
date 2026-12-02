@@ -28,13 +28,8 @@ A short recap of:
   * Added more methods: 
     * Reasoning: A rule that has been engraved in my mind from this class is that "a function should perform one thing." When writing the code, I noticed that some larger steps could be broken into smaller methods. Additionally, I wanted to include formatting of the output to present an organized output with a visualization of the algorithm. 
   * Embedded method ```build_output_links``` into existing methods:
-    * Reasoning: The storing of output (or suffix) links can be complicated. With the help of Claude, I was able to simplify this step to displaying the output. This is stored as an attribute in ```self.output[current].append(pattern)  # the last state reached marks the end of this pattern``` as well as in the ```BFS``` class as
-    
-      ```
-  self.fail[child] = self.goto[state].get(char, 0)  # set the link, or use root if none fits
-  self.output[child].extend(self.output[self.fail[child]])  # inherit patterns from the failure state
-      ```
-    
+    * Reasoning: The storing of output (or suffix) links can be complicated. With the help of Claude, I was able to simplify this step to displaying the output. This is stored as an attribute in ```self.output[current].append(pattern)  # the last state reached marks the end of this pattern``` as well as in the ```BFS``` class as ```self.fail[child] = self.goto[state].get(char, 0)  # set the link, or use root if none fits
+  self.output[child].extend(self.output[self.fail[child]])  # inherit patterns from the failure state```
   * Altered methods (e.g. ```build_automaton``` turned into ```search```):
     * Reasoning: This follows the same reasoning as to why I added more methods. Building the automaton for the Aho-Corasick algorithm can be difficult so I broke it into smaller methods with distinguishable steps.
   * Added a child class for the Breadth First Search algorithm
