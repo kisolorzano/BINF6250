@@ -1,5 +1,6 @@
 Environment Description
 
-Requires Jupyter Notebook 
-
-*Revisions will be made as the code progresses*
+Requires 
+- Jupyter Notebook
+- Python 3.13.7
+- Pytest 8.4.2
