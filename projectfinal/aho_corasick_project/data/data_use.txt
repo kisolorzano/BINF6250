@@ -1,0 +1,5 @@
+Data Usage
+
+All the data should be present in the aho_corasick_project.zip. 
+
+Data is also reported in the directory as an additional resource. Refer to the README.md for the meanings behind each of the data. 
