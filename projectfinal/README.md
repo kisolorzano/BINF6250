@@ -12,7 +12,7 @@ Algorithm Class: Combinatorial Algorithms
 ### Data and Main Outputs
 
 **Data** 
-
+```
 |── data/
     ├── test_patterns.txt, test_sequence.txt                  # small DNA example
     ├── test_resistance_gene.txt                              # blaTEM-1 fragment
@@ -22,7 +22,7 @@ Algorithm Class: Combinatorial Algorithms
     ├── s_aureus_amr_genes.fasta                              # mecA, blaZ, ermC patterns
     ├── s_aureus_simulated_with_amr.fasta                     # genome with the three genes inserted
     └── s_aureus_simulated_with_amr_key.tsv                   # answer key of resulted outputs
-    
+```    
 **Outputs** 
 
 __Textbook/ Toy Dataset__
@@ -196,7 +196,7 @@ ermC   |       653/715 |    91.3% |      + |    2124523 | YES
 ## Installation / Setup
 
 **Environment Set-Up**
-
+```
 aho_corasick_project/
 ├── aho_corasick.py                    # the algorithm and the demo
 ├── prokaryotic_genome_simulator.py    # makes the simulated S. aureus data
@@ -210,7 +210,7 @@ aho_corasick_project/
     ├── s_aureus_amr_genes.fasta                              # mecA, blaZ, ermC patterns
     ├── s_aureus_simulated_with_amr.fasta                     # genome with the three genes inserted
     └── s_aureus_simulated_with_amr_key.tsv                   # answer key
-
+```
 **Dependencies** 
 1. Python 3.13.7
 2. Pytest (Optional) 
