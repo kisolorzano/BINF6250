@@ -1,0 +1,4 @@
+gene	start	end	strand	length	mutation_rate	mutations
+mecA	694484	696491	+	2007	0.0	none
+blaZ	1421061	1421907	-	846	0.0	none
+ermC	2124523	2125258	+	735	0.01	19:C>G,164:A>T,317:C>A
