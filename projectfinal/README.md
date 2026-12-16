@@ -29,6 +29,7 @@ __Textbook/ Toy Dataset__
 
 Command Line Code: ```python aho-corasick.py textbook```
 
+```
 =================================================================
 1. Textbook example: he, she, his, hers in 'ushers'
 =================================================================
@@ -53,11 +54,13 @@ his        |     0 | not found
 hers       |     1 | [2]
 ---------------------------------------------
 total      |     3 |
+```
 
 __Small DNA Example___
 
 Command Line Code: ```python aho-corasick.py dna```
 
+```
 =================================================================
 2. DNA test data
 =================================================================
@@ -76,11 +79,12 @@ TTTT       |     0 | not found
 ---------------------------------------------
 total      |    25 |
 agrees with brute-force search: True
+```
 
 __Simulated Reference *S. aureus* data___
 
 Command Line Code: ```python aho-corasick.py reference```
-
+```
 =================================================================
 3. AMR gene screen (k-mer search, both strands)
 =================================================================
@@ -102,11 +106,13 @@ gene   |  k-mers found | coverage | strand |      start | detected
 mecA   |     1987/1987 |   100.0% |      + |     694484 | YES
 blaZ   |       826/826 |   100.0% |      - |    1421061 | YES
 ermC   |       653/715 |    91.3% |      + |    2124523 | YES
+```
 
 __Simulated Reference *S. aureus* Genome and with AMR genes___
 
 Command Line Code: ```python aho-corasick.py amr```
 
+```
 =================================================================
 3. AMR gene screen (k-mer search, both strands)
 =================================================================
@@ -121,11 +127,12 @@ gene   |  k-mers found | coverage | strand |      start | detected
 mecA   |     1987/1987 |   100.0% |      + |     694484 | YES
 blaZ   |       826/826 |   100.0% |      - |    1421061 | YES
 ermC   |       653/715 |    91.3% |      + |    2124523 | YES
+```
 
 __Final___
 
 Command Line Code: ```python aho-corasick.py ```
-
+```
 =================================================================
 1. Textbook example: he, she, his, hers in 'ushers'
 =================================================================
@@ -184,6 +191,7 @@ gene   |  k-mers found | coverage | strand |      start | detected
 mecA   |     1987/1987 |   100.0% |      + |     694484 | YES
 blaZ   |       826/826 |   100.0% |      - |    1421061 | YES
 ermC   |       653/715 |    91.3% |      + |    2124523 | YES
+```
 
 ## Installation / Setup
 
@@ -225,6 +233,47 @@ To run the textbook example:
 **Output**: 
 The expected output is a summary table of the word "ushers" to detect the patterns "he", "she", "hers", and "his". Each node is represented by the ```state``` column, the edges are represented by the ```goto edges``` column, the failure or suffix links are represented by ```fail``` column and the output is represented in the last column. A visual output can be viewed above. 
 
+## Usage and Options
+
+### Python Scripts 
+| Name | Function | 
+| --- | --- | 
+| ```aho_corasick.py``` | The main script for running the Aho-Corasick algorithm. | 
+| ```prokaryotic_genome_simulator.py``` | A script for generating random data to simulate prokaryotic genomes. | 
+| ```test_aho_corasick.py``` | A script for tests to ensure that each step runs correctly. | 
+
+### Command Line Examples 
+
+| Command Line | Function | 
+| --- | --- | 
+| ```python aho-corasick.py textbook``` | To run the textbook example, provided by online resources. |
+| ```python aho-corasick.py dna``` | To test the algorithm to utilize DNA sequences. | 
+| ```python aho-corasick.py reference``` | To run the *S. aureus* genome and test if there are any patterns in the reference. | 
+| ```python aho-corasick.py with_amr``` | To test the *S. aureus* genome and test if there are any patterns in genome with AMR genes |
+| ```python aho-corasick.py amr``` | To create a combined visual between both the reference and the AMR positive genes. | 
+| ```python aho-corasick.py ``` | To run the entire script with all of the data |
+
+
+## Limitations and Assumptions
+
+**Assumptions**
+Key Assumptions:
+  * All sequences are uppercase and ambiguous nucleotides are removed.
+  * Resistance gene sequences are corrected annotated.
+  * Exact sequence matching is used.Expand commentComment on line R20
+  * The trie has a single root node.
+  * The patterns being searched are inserted into the trie prior to searching.
+  * Several genes may match at the same genomic position.
+  * The genome being scanned is being treated as one large string.
+
+**Limitations** 
+A few limitations is that the project is run strictly on synthetic and simulated data. The input requires many data files and that each must be known prior to the search. This serves more as a validation algorithm than a discovery. An important next step would be to think about optimization and scalability. Learning how to handle larger datasets by stress testing and alotting more time to understand run time is crucial, especially because there is a delay in producing an output using only prokaryotic genomes. 
+
+This algorithm will be unreliable if there are mutations and errors in any part of the data as this algorithm relies on definitive accuracy. Prokaryotes mutate much faster than eukaryotes so it is prone to new variants, which can make this code difficult to identify accurate positions and matches. An important limitation to remember her is to use known reference sequences that have been validated by other research to ensure the most accurate results. 
+
+
+## Evidence of Correctness
+
 **Visualization Help**
 To test the code, and visually analyze what the code is doing structurally, refer to this visualizer tool: https://kenneth-ye.github.io/AhoCorasick-Algorithm-Visualizer/
 
@@ -233,31 +282,9 @@ __Directions__:
 2. Input the Patterns (Substrings): "he", "she", "hers", and "his"
 3. Input the Main String: "ushers"
 4. Click "Search and Visualize!"
-5. Watch the visualizer utilize the Aho-Corasick algorithm to find patterns in a large string. 
+5. Watch the visualizer utilize the Aho-Corasick algorithm to find patterns in a large string.
 
-## Usage and Options
-
-| Python Scripts | 
-| --- | 
-| Name | Function | 
-| ```aho_corasick.py``` | The main script for running the Aho-Corasick algorithm. | 
-| ```prokaryotic_genome_simulator.py``` | A script for generating random data to simulate prokaryotic genomes. | 
-| ```test_aho_corasick.py``` | A script for tests to ensure that each step runs correctly. | 
-
-
-Brief documentation for:
-Main scripts or functions (what they do, required/optional arguments).
-Any configuration files or parameters that significantly affect behavior.
-If applicable, provide one or two example command lines beyond the Quick Start that showcase typical usage patterns.
-
-## Limitations and Assumptions
-A concise discussion of:
-Key assumptions made about inputs, data distributions, or usage contexts.
-Known limitations (e.g., scalability, sensitivity to parameters, cases where the algorithm fails or is unreliable).
-
-## Evidence of Correctness
-Include at least one of the following (more is better):
-Automated tests (e.g., in a tests/ directory) with a brief description in the README or a TESTING.md file.
-Comparison to a baseline or known result (e.g., comparison to a standard tool on a small dataset).
-Clear sanity checks or invariants that your algorithm satisfies (and documentation of how you checked them).
-You do not need a perfect benchmark, but you must show that you thought carefully about how to evaluate correctness.
+**Collaborator's Validation**
+There are a variety of tools on Github and online that utilize the Aho-Corasick algorithm. Here are a few that I used on the toy data-set: 
+* pyahocorasick GitHub: https://github.com/WojciechMula/pyahocorasick
+* Affluidity: https://afluidity.com/algorithm-atlas/algorithms/aho-corasick/ 
